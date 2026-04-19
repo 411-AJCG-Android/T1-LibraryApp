@@ -3,10 +3,7 @@ package com.example.libraryapp.screens
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
@@ -14,12 +11,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
@@ -29,7 +23,6 @@ import com.example.libraryapp.books
 fun BookDetailScreen(id: Int) {
     val book = books.firstOrNull { it.id == id }
     val colors = MaterialTheme.colorScheme
-
     Scaffold(
         bottomBar = {
             BottomAppBar(
@@ -62,7 +55,6 @@ fun BookDetailScreen(id: Int) {
             }
         }
     ) { innerPadding ->
-
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -80,16 +72,15 @@ fun BookDetailScreen(id: Int) {
                     horizontalAlignment = Alignment.CenterHorizontally,
                     modifier = Modifier.padding(vertical = 16.dp)
                 ) {
-                        AsyncImage(
-                            model = book?.image,
-                            contentDescription = book?.title,
-                            modifier = Modifier
-                                .size(width = 150.dp, height = 250.dp)
-                                .clip(RoundedCornerShape(8.dp)),
-                            contentScale = ContentScale.Crop
-                        )
+                    AsyncImage(
+                        model = book?.image,
+                        contentDescription = book?.title,
+                        modifier = Modifier
+                            .size(width = 150.dp, height = 250.dp)
+                            .clip(RoundedCornerShape(8.dp)),
+                        contentScale = ContentScale.Crop
+                    )
                     Spacer(modifier = Modifier.height(10.dp))
-
                     Text(
                         text = book?.title ?: "Sin título",
                         fontSize = 22.sp,
@@ -102,9 +93,7 @@ fun BookDetailScreen(id: Int) {
                         fontWeight = FontWeight.Normal,
                         color = Color.White.copy(alpha = 0.90f)
                     )
-
                     Spacer(modifier = Modifier.height(16.dp))
-
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.spacedBy(
@@ -122,9 +111,7 @@ fun BookDetailScreen(id: Int) {
                     }
                 }
             }
-
             Spacer(modifier = Modifier.height(20.dp))
-
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -185,7 +172,6 @@ fun BookDetailScreen(id: Int) {
         }
     }
 }
-
 @Composable
 fun StatChip(label: String, value: String) {
     Column(
